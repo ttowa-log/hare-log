@@ -137,6 +137,20 @@ html { scroll-behavior: smooth; }
 }
 #life.section-title { margin-top: 28px; }
 .section-label.section-title { padding-bottom: 22px; }
+.jump-row { margin-top: 22px; padding-bottom: 16px; }
+.num-search { display: flex; gap: 8px; }
+.num-search input {
+  flex: 1; min-width: 0; font-family: var(--font); font-size: 16px; color: var(--text);
+  background: var(--surface); border: 2px solid var(--primary); border-radius: 12px; padding: 11px 14px;
+}
+.num-search button {
+  width: 52px; border: 0; border-radius: 12px; background: var(--primary); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.num-search button svg { width: 22px; height: 22px; }
+.num-msg { min-height: 18px; padding-top: 6px; font-size: 12px; text-align: center; color: var(--muted); }
+.card-wrap.found .product-card { outline: 4px solid #E8590C; outline-offset: 2px; animation: found-pop .6s ease 3; }
+@keyframes found-pop { 50% { transform: scale(1.06); } }
 </style>
 </head>
 <body>
@@ -158,6 +172,14 @@ html { scroll-behavior: smooth; }
     <a class="jump" href="#life">🏠 생활 아이템 27</a>
     <a class="jump" href="#car">🚗 자동차 용품 16</a>
   </div>
+
+  <form class="num-search" id="num-search" autocomplete="off">
+    <input id="num-input" type="text" inputmode="numeric" enterkeyhint="search" placeholder="상품 번호로 찾기 (예: 43)" aria-label="상품 번호">
+    <button type="submit" aria-label="번호로 찾기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    </button>
+  </form>
+  <div class="num-msg" id="num-msg" role="status"></div>
 
   <div class="section-label section-title" id="life"><span>생활 아이템</span></div>
 
@@ -1007,6 +1029,32 @@ html { scroll-behavior: smooth; }
     * 40번 상품은 쿠팡에서 개수(2개·8개 등) 옵션을 직접 선택하는 방식으로 연결됩니다.
   </div>
 </div>
+
+<script>
+(function () {
+  var form = document.getElementById('num-search');
+  var input = document.getElementById('num-input');
+  var msg = document.getElementById('num-msg');
+  var timer;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = (input.value.match(/\d+/) || [''])[0];
+    document.querySelectorAll('.card-wrap.found').forEach(function (c) { c.classList.remove('found'); });
+    clearTimeout(timer);
+    if (!n) { msg.textContent = '번호를 숫자로 입력해 주세요.'; return; }
+    var rank = Array.prototype.find.call(document.querySelectorAll('.card-wrap .rank'), function (r) {
+      return r.textContent.trim() === String(Number(n));
+    });
+    if (!rank) { msg.textContent = Number(n) + '번 상품은 없어요.'; return; }
+    msg.textContent = '';
+    input.blur();
+    var card = rank.closest('.card-wrap');
+    card.classList.add('found');
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    timer = setTimeout(function () { card.classList.remove('found'); }, 4000);
+  });
+})();
+</script>
 
 </body>
 </html>
