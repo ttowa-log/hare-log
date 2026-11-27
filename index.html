@@ -125,6 +125,14 @@ html { scroll-behavior: smooth; }
 }
 .jump:active { opacity: 0.7; }
 #life, #car { scroll-margin-top: 8px; }
+.section-label.section-title {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  font-size: 20px; font-weight: 800; letter-spacing: -0.3px; color: var(--text);
+  text-transform: none; padding: 30px 2px 16px;
+}
+.section-title::before, .section-title::after {
+  content: ''; flex: 1; height: 3px; border-radius: 3px; background: var(--primary);
+}
 </style>
 </head>
 <body>
@@ -147,7 +155,7 @@ html { scroll-behavior: smooth; }
     <a class="jump" href="#car">🚗 자동차 용품 16</a>
   </div>
 
-  <div class="section-label" id="life">생활 아이템</div>
+  <div class="section-label section-title" id="life"><span>🏠 생활 아이템</span></div>
 
   <div class="product-grid">
 
@@ -660,7 +668,7 @@ html { scroll-behavior: smooth; }
 
   </div>
 
-  <div class="section-label" id="car">자동차 용품</div>
+  <div class="section-label section-title" id="car"><span>🚗 자동차 용품</span></div>
 
   <div class="product-grid">
 
