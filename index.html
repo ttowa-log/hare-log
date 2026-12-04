@@ -94,6 +94,7 @@ body {
 .product-cta { display: none; }
 
 .card-wrap { display: flex; flex-direction: column; }
+.card-wrap.is-off { display: none; }
 .buy-chip {
   display: block; text-align: center; margin-top: 4px;
   background: #FFF1E6; color: #E8590C; font-size: 9.5px; font-weight: 800;
@@ -173,8 +174,8 @@ html { scroll-behavior: smooth; }
 <div class="container">
 
   <div class="jump-row">
-    <a class="jump" href="#car">🚗 자동차 용품 28</a>
-    <a class="jump" href="#life">🏠 리빙 21</a>
+    <a class="jump" href="#car">🚗 자동차 용품 27</a>
+    <a class="jump" href="#life">🏠 리빙 19</a>
     <a class="jump" href="#food">🍎 식품 8</a>
   </div>
 
@@ -209,7 +210,7 @@ html { scroll-behavior: smooth; }
   <a class="buy-chip" href="https://link.coupang.com/a/hJGAqgzJ7s" target="_blank" rel="noopener">쿠팡에서 보기</a>
   </div>
 
-  <div class="card-wrap">
+  <div class="card-wrap is-off" data-off="2026-12-01 제휴 OFF">
   <a class="product-card" href="https://naver.me/5EC7GZey" target="_blank" rel="noopener">
     <div class="rank">23</div>
     <div class="thumb-wrap">
@@ -868,7 +869,7 @@ html { scroll-behavior: smooth; }
   <a class="buy-chip" href="https://link.coupang.com/a/hJHADENwtg" target="_blank" rel="noopener">쿠팡에서 보기</a>
   </div>
 
-  <div class="card-wrap">
+  <div class="card-wrap is-off" data-off="2026-11-26 제휴 OFF">
   <a class="product-card" href="https://naver.me/GEdv1GCd" target="_blank" rel="noopener">
     <div class="rank">10</div>
     <div class="thumb-wrap">
@@ -963,7 +964,7 @@ html { scroll-behavior: smooth; }
   <a class="buy-chip" href="https://link.coupang.com/a/hU1yGbUQfc" target="_blank" rel="noopener">쿠팡에서 보기</a>
   </div>
 
-  <div class="card-wrap">
+  <div class="card-wrap is-off" data-off="2026-11-11 제휴 OFF">
   <a class="product-card" href="https://naver.me/GdThkGyk" target="_blank" rel="noopener">
     <div class="rank">25</div>
     <div class="thumb-wrap">
@@ -1324,6 +1325,7 @@ html { scroll-behavior: smooth; }
       return r.textContent.trim() === String(Number(n));
     });
     if (!rank) { msg.textContent = Number(n) + '번 상품은 없어요.'; return; }
+    if (rank.closest('.card-wrap').classList.contains('is-off')) { msg.textContent = Number(n) + '번 상품은 판매가 끝났어요.'; return; }
     msg.textContent = '';
     input.blur();
     var card = rank.closest('.card-wrap');
