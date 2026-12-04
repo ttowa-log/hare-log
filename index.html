@@ -1325,7 +1325,7 @@ html { scroll-behavior: smooth; }
       return r.textContent.trim() === String(Number(n));
     });
     if (!rank) { msg.textContent = Number(n) + '번 상품은 없어요.'; return; }
-    if (rank.closest('.card-wrap').classList.contains('is-off')) { msg.textContent = Number(n) + '번 상품은 판매가 끝났어요.'; return; }
+    if (rank.closest('.card-wrap').classList.contains('is-off')) { msg.textContent = Number(n) + '번 상품은 링크 모음에서 내렸어요. 글 속 상품 카드로 바로 볼 수 있어요.'; return; }
     msg.textContent = '';
     input.blur();
     var card = rank.closest('.card-wrap');
